@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RZIE ZHA — Belajar Web3 & Pemrograman</title>
+<link rel="icon" href="data:,">
+<style>
+  /* ====== Reset & base ====== */
+  :root{
+    --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:linear-gradient(180deg,#071127 0%, #07111a 40%), var(--bg); color:#e6eef8;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* ====== Header ====== */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(6px); background: linear-gradient(180deg, rgba(7,17,39,0.6), rgba(7,17,39,0.35));
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .nav{
+    max-width:1200px; margin:0 auto; padding:14px; display:flex; gap:16px; align-items:center;
+  }
+  .logo{
+    display:flex; gap:10px; align-items:center; font-weight:600; letter-spacing:0.4px;
+  }
+  .logo .mark{width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),#06b6d4); font-weight:700;}
+  nav{margin-left:12px}
+  nav a{color:var(--muted); text-decoration:none; margin:0 10px; font-weight:600; font-size:14px}
+  nav a:hover{color:#fff}
+
+  .search{
+    margin-left:auto; display:flex; gap:8px; align-items:center;
+  }
+  .search input{
+    background:var(--glass); border:1px solid rgba(255,255,255,0.03); padding:8px 10px; color:#dbeafe; border-radius:10px; min-width:220px;
+  }
+
+  /* ====== Hero ====== */
+  .hero{
+    max-width:1200px; margin:28px auto; padding:28px; display:grid; grid-template-columns: 1fr 340px; gap:24px;
+  }
+  .hero-card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03); border-radius:var(--radius); padding:28px;
+    box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+  }
+  .hero h1{margin:0 0 8px; font-size:28px}
+  .hero p{margin:0 0 16px; color:var(--muted)}
+
+  .cta{display:inline-block; padding:10px 16px; border-radius:12px; background:var(--accent); color:white; text-decoration:none; font-weight:700}
+  .small-cta{background:transparent; border:1px solid rgba(255,255,255,0.06); padding:8px 12px; border-radius:10px; color:var(--muted)}
+
+  /* ====== Layout columns ====== */
+  .main{
+    max-width:1200px; margin:0 auto; display:grid; grid-template-columns: 1fr 300px; gap:20px; padding:0 28px 80px;
+  }
+
+  .cards{display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:18px}
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    border-radius:12px; padding:12px; border:1px solid rgba(255,255,255,0.03); overflow:hidden;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.6)}
+  .thumb{height:140px; border-radius:8px; background:linear-gradient(135deg,#111827,#0b1220); display:flex;align-items:center;justify-content:center; color:var(--muted); font-weight:700}
+  .meta{padding:10px 4px}
+  .meta h3{margin:0 0 6px; font-size:16px}
+  .meta p{margin:0; color:var(--muted); font-size:13px}
+
+  /* ====== Sidebar ====== */
+  .sidebar{position:relative; top:0; display:flex; flex-direction:column; gap:12px}
+  .box{background:var(--card); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); color:var(--muted)}
+  .box h4{margin:0 0 8px; color:#fff}
+
+  /* ====== Footer ====== */
+  footer{max-width:1200px; margin:40px auto; padding:20px 28px; color:var(--muted); font-size:13px}
+
+  /* ====== C++ playground (simulasi) ====== */
+  .playground pre{background:#051025; padding:12px; border-radius:10px; overflow:auto; color:#dbeafe}
+  .run-btn{margin-top:8px; padding:8px 12px; border-radius:10px; background:#1f2937; color:#fff; border: none; cursor:pointer}
+  .output{margin-top:8px; padding:10px; border-radius:8px; background:#021223; color:#8be9c7; min-height:44px; font-family: monospace; font-size:13px}
+
+  /* ====== Responsive ====== */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr; padding:18px}
+    .main{grid-template-columns:1fr; padding:0 18px 80px}
+    .search input{min-width:120px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <div class="mark">RZ</div>
+      <div>
+        <div style="font-size:14px">RZIE ZHA</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:2px">Belajar Web3 & Pemrograman</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Kursus</a>
+      <a href="#">Artikel</a>
+      <a href="#">Proyek</a>
+      <a href="#">Tentang</a>
+    </nav>
+
+    <div class="search">
+      <input id="searchBox" placeholder="Cari tutorial atau kursus..." />
+      <!-- Sosial: Instagram & Lainnya -->
+      <div id="socials" style="display:flex; gap:8px; align-items:center; margin-left:12px">
+        <!-- Ganti href dengan username IG mu -->
+        <a id="igLink" title="Instagram" href="#" style="text-decoration:none; color:var(--muted); font-weight:700">IG</a>
+        <a id="twitterLink" title="X / Twitter" href="#" style="text-decoration:none; color:var(--muted); font-weight:700">X</a>
+        <a id="tgLink" title="Telegram" href="#" style="text-decoration:none; color:var(--muted); font-weight:700">TG</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <h1>Belajar Web3 & Pemrograman — Mulai dari Dasar hingga Smart Contract</h1>
+    <p>Kursus singkat, tutorial terstruktur, dan proyek praktis: HTML, CSS, JavaScript, Solidity, Web3.js, dan teori blockchain yang langsung dipraktekkan.</p>
+    <a class="cta" href="#courses">Mulai Belajar</a>
+    <a class="small-cta" href="#about" style="margin-left:12px">Tentang Kami</a>
+
+    <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap">
+      <div style="background:rgba(255,255,255,0.03); padding:10px; border-radius:10px">
+        <strong>Populer:</strong> Tutorial Solidity — Pembuatan Smart Contract
+      </div>
+      <div style="background:rgba(255,255,255,0.03); padding:10px; border-radius:10px">
+        <strong>Baru:</strong> Web3 Frontend with ethers.js
+      </div>
+    </div>
+
+    <div style="margin-top:18px; display:flex; gap:12px; align-items:center">
+      <div style="font-size:13px; color:var(--muted)">Bagikan:</div>
+      <button class="small-cta" onclick="copySite()">Salin link</button>
+    </div>
+  </div>
+
+  <aside style="display:flex; flex-direction:column; gap:12px">
+    <div class="box">
+      <h4>Daftar Kursus</h4>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <a href="#" style="color:var(--muted); text-decoration:none">HTML & CSS — dari nol</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">JavaScript Modern</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">Solidity & Smart Contracts</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h4>Ikuti Kami</h4>
+      <div style="display:flex; gap:8px; margin-top:8px">
+        <a href="#" id="followIG" style="text-decoration:none; color:var(--muted)">Instagram</a>
+        <a href="#" id="followX" style="text-decoration:none; color:var(--muted)">X</a>
+        <a href="#" id="followYT" style="text-decoration:none; color:var(--muted)">YouTube</a>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<main class="main">
+  <section>
+    <h2 id="courses" style="margin:0 0 12px 4px">Kursus & Artikel</h2>
+    <div class="cards" id="cardGrid">
+      <!-- sample cards -->
+      <article class="card">
+        <div class="thumb">HTML & CSS</div>
+        <div class="meta">
+          <h3>Dasar HTML & CSS — 1 jam</h3>
+          <p>Mulai dari struktur HTML hingga layout responsive dan Flexbox.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">JavaScript</div>
+        <div class="meta">
+          <h3>JavaScript Modern — ES6+</h3>
+          <p>Belajar variabel, promise, async/await, dan DOM manipulation.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">Solidity</div>
+        <div class="meta">
+          <h3>Solidity: Smart Contract untuk Pemula</h3>
+          <p>Buat smart contract pertama, deploy ke testnet, dan panggil via Ethers.js.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">Web3</div>
+        <div class="meta">
+          <h3>Web3 Frontend — Integrasi Wallet</h3>
+          <p>Integrasikan MetaMask / WalletConnect dan panggil smart contract.</p>
+        </div>
+      </article>
+
+      <!-- more cards will be appended by JS for demo -->
+    </div>
+
+    <!-- C++ playground (simulasi) -->
+    <section style="margin-top:18px" class="card playground">
+      <h3>C++ Playground (Simulasi)</h3>
+      <p style="color:var(--muted); margin-top:6px">Contoh menaruh kode C++ di web. Ini <em>simulasi</em> — output ditampilkan oleh JS. Untuk menjalankan C++ di browser, kita perlu compile ke WebAssembly (lihat catatan di bawah).</p>
+
+      <pre id="cppCode">//include &lt;iostream&gt;
+int main(){
+  std::cout << "Halo Web3 & C++ di Browser!\\n";
+  return 0;
+}</pre>
+
+      <button class="run-btn" onclick="runCpp()">Jalankan (simulasi)</button>
+      <div class="output" id="cppOutput">Output akan muncul di sini...</div>
+    </section>
+  </section>
+
+  <aside class="sidebar">
+    <div class="box">
+      <h4>Kategori</h4>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px">
+        <a href="#" style="color:var(--muted); text-decoration:none">HTML</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">CSS</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">JavaScript</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">Solidity</a>
+        <a href="#" style="color:var(--muted); text-decoration:none">Blockchain</a>
+      </div>
+    </div>
+
+    <div class="box">
+      <h4>Top Tutorial</h4>
+      <ol style="padding-left:18px; margin:8px 0 0 0; color:var(--muted)">
+        <li>Deploy Smart Contract (Truffle)</li>
+        <li>Build dApp with React + ethers.js</li>
+        <li>Gas Optimization Basics</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h4>Newsletter</h4>
+      <input id="emailInput" placeholder="email@contoh.com" style="width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); background:transparent; color:#fff" />
+      <button class="run-btn" onclick="subscribe()">Berlangganan</button>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">
+    <div>© <strong>RZIE ZHA</strong> — Belajar Web3. <span style="color:var(--muted)">Semua hak dilindungi.</span></div>
+    <div style="display:flex; gap:12px">
+      <a href="#" style="color:var(--muted); text-decoration:none">Privacy</a>
+      <a href="#" style="color:var(--muted); text-decoration:none">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ====== Demo: populate more cards ======
+  const extra = [
+    {t:'IPFS', h:'Menyimpan Data di IPFS', d:'Cara pakai IPFS untuk menyimpan aset terdesentralisasi.'},
+    {t:'Hardhat', h:'Testing Smart Contract', d:'Unit test untuk kontrak solidity menggunakan Hardhat.'},
+    {t:'NFT', h:'Buat NFT Pertama', d:'Mint NFT dan tampilkan di dApp.'}
+  ];
+  const grid = document.getElementById('cardGrid');
+  extra.forEach(x=>{
+    const a = document.createElement('article'); a.className='card';
+    a.innerHTML = `<div class="thumb">${x.t}</div><div class="meta"><h3>${x.h}</h3><p>${x.d}</p></div>`;
+    grid.appendChild(a);
+  });
+
+  // ====== Social links setup ======
+  // Ganti handle di sini. 
